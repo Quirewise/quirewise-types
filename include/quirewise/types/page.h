@@ -19,7 +19,8 @@ typedef enum QwPageImageKind {
     QW_PAGE_IMAGE_RGB24 = 3,
     QW_PAGE_IMAGE_JP2 = 4,
     QW_PAGE_IMAGE_JP2_ALPHA = 5,
-    QW_PAGE_IMAGE_JP2_ALPHA_PREMULTIPLIED = 6
+    QW_PAGE_IMAGE_JP2_ALPHA_PREMULTIPLIED = 6,
+    QW_PAGE_IMAGE_RGBA32 = 7
 } QwPageImageKind;
 
 typedef struct QwPageImage {
