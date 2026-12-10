@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(QuirewiseTypes VERSION 0.1.1 LANGUAGES C)
+project(QuirewiseTypes VERSION 0.2.0 LANGUAGES C)
 
 # Quirewise types: the shared vocabulary (status taxonomy, format ids, page
 # contract, runtime buffer). No dependencies; every other package depends on

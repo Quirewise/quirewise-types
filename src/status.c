@@ -67,6 +67,57 @@ int qw_error_is_set(const QwError *error) {
     return error != NULL && error->status != QW_STATUS_OK;
 }
 
+
+QwStatusAction qw_status_action(QwStatus status) {
+    switch (status) {
+    case QW_STATUS_OK:
+        return QW_ACTION_NONE;
+    case QW_STATUS_ERR_INVALID_ARGUMENT:
+    case QW_STATUS_ERR_EMPTY:
+        return QW_ACTION_FIX_INPUT;
+    case QW_STATUS_ERR_FORMAT:
+    case QW_STATUS_ERR_DECODE:
+        return QW_ACTION_REJECT_INPUT;
+    case QW_STATUS_ERR_UNSUPPORTED:
+    case QW_STATUS_ERR_EXTERNAL_DECODER_REQUIRED:
+        return QW_ACTION_SKIP_FEATURE;
+    case QW_STATUS_ERR_RESOURCE_LIMIT:
+    case QW_STATUS_ERR_CANCELLED:
+    case QW_STATUS_ERR_OUT_OF_MEMORY:
+        return QW_ACTION_REDUCE_RESOURCE;
+    case QW_STATUS_ERR_IO:
+        return QW_ACTION_RETRY;
+    case QW_STATUS_ERR_SECURITY:
+        return QW_ACTION_REAUTHENTICATE;
+    case QW_STATUS_ERR_INTERNAL:
+    default:
+        return QW_ACTION_REPORT_BUG;
+    }
+}
+
+const char *qw_status_action_name(QwStatusAction action) {
+    switch (action) {
+    case QW_ACTION_NONE:
+        return "none";
+    case QW_ACTION_FIX_INPUT:
+        return "fix_input";
+    case QW_ACTION_REJECT_INPUT:
+        return "reject_input";
+    case QW_ACTION_SKIP_FEATURE:
+        return "skip_feature";
+    case QW_ACTION_REDUCE_RESOURCE:
+        return "reduce_resource";
+    case QW_ACTION_RETRY:
+        return "retry";
+    case QW_ACTION_REAUTHENTICATE:
+        return "reauthenticate";
+    case QW_ACTION_REPORT_BUG:
+        return "report_bug";
+    default:
+        return "unknown";
+    }
+}
+
 QwErrorCategory qw_status_category(QwStatus status) {
     switch (status) {
     case QW_STATUS_OK:

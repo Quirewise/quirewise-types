@@ -33,6 +33,21 @@ typedef enum QwStatus {
     QW_STATUS_ERR_INTERNAL = -14
 } QwStatus;
 
+/*
+ * Recommended application action for a status (R12). Applications branch on
+ * the action instead of hard-coding individual status codes.
+ */
+typedef enum QwStatusAction {
+    QW_ACTION_NONE = 0,        /* success */
+    QW_ACTION_FIX_INPUT,       /* caller mistake: wrong argument or empty input */
+    QW_ACTION_REJECT_INPUT,    /* input is not a valid document: show/report */
+    QW_ACTION_SKIP_FEATURE,    /* valid but unsupported: skip or fall back */
+    QW_ACTION_REDUCE_RESOURCE, /* budget/memory: shrink or retry smaller */
+    QW_ACTION_RETRY,           /* transient I/O: retry */
+    QW_ACTION_REAUTHENTICATE,  /* security: ask for credentials/unlock */
+    QW_ACTION_REPORT_BUG       /* internal: report with the QwError payload */
+} QwStatusAction;
+
 typedef enum QwErrorCategory {
     QW_CATEGORY_NONE = 0,
     QW_CATEGORY_INPUT,
@@ -63,6 +78,12 @@ typedef struct QwError {
     int partial;
     char remediation[QW_ERROR_REMEDIATION_SIZE];
 } QwError;
+
+/* Maps a status to the recommended application action (R12). */
+QW_API QwStatusAction qw_status_action(QwStatus status);
+
+/* Stable lower-case token for an action, e.g. "reduce_resource". */
+QW_API const char *qw_status_action_name(QwStatusAction action);
 
 /* Resets to QW_STATUS_OK with empty fields. */
 QW_API void qw_error_clear(QwError *error);
