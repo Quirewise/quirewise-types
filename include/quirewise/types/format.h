@@ -231,7 +231,21 @@ typedef enum QwScanSplitMode {
     QW_SCAN_SPLIT_DOUBLE = 1
 } QwScanSplitMode;
 
-typedef struct QwConvertOptions {
+/*!
+ * Legacy conversion options for the shared extra headers and the legacy
+ * writer/extractor pipelines (exchanged, for example, through
+ * quirewise/convert.h).
+ *
+ * This is a different type from Core's QwConvertOptions in
+ * quirewise/core/api.h, which configures qw_read/qw_convert. The two
+ * types are independent and can be included in the same translation unit
+ * in any order.
+ *
+ * Renamed from the former QwConvertOptions name; the struct layout and
+ * field semantics are unchanged. Initialize it with
+ * QW_LEGACY_CONVERT_OPTIONS_INIT.
+ */
+typedef struct QwLegacyConvertOptions {
     int page_mode;             /* ContainerPdfPageMode; defaults to A4 */
     int pdfa_level;            /* QwPdfaLevel; defaults to NONE */
     int optimize;              /* Apply /ebook during PDF/A conversion */
@@ -263,7 +277,7 @@ typedef struct QwConvertOptions {
     const char *pdf_font_path;    /* Optional TrueType font embedded in PDF output */
     int pdf_office_reflow;        /* 1 = PDF -> DOCX/EPUB emits editable text, not page images */
     int pdf_office_pages;         /* 1 = force page images even though editable text is the default */
-} QwConvertOptions;
+} QwLegacyConvertOptions;
 
 typedef enum QwConvertStage {
     QW_CONVERT_STAGE_NONE = 0,
@@ -274,7 +288,8 @@ typedef enum QwConvertStage {
     QW_CONVERT_STAGE_PUBLISH
 } QwConvertStage;
 
-#define QW_CONVERT_OPTIONS_INIT \
+/* Initializer for QwLegacyConvertOptions; field order follows the struct. */
+#define QW_LEGACY_CONVERT_OPTIONS_INIT \
     { 0, QW_PDFA_NONE, 0, NULL, 0, NULL, \
       QW_SCAN_BINARIZE_NONE, 0, 0, 0, 0, 0, 0, QW_SCAN_SPLIT_NONE, 0, 0, 0, NULL, \
       NULL, NULL, NULL, 0, 0, 0, 0, 0, 0, 0, NULL, 0, 0 }
