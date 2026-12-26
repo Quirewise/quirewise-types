@@ -60,4 +60,4 @@ bump the major version, and no compatibility layer is provided.
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+Apache-2.0. See [LICENSE](LICENSE).
